@@ -1,17 +1,49 @@
 [project]
 name = "grasp"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
-authors = [
-    { name = "Ho Minh Nhat", email = "nhatminhho13602@gmail.com" }
+description = "Server MCP `grasp` của PoC Shimizu Franka Agent"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "jsonschema>=4.23",
+    "mcp==2.3.0",
+    "msgpack>=1.1",
+    "msgpack-numpy>=0.4.8",
+    "numpy>=2.0",
+    "pillow>=11.0",
+    "pyzmq>=26",
+    "scipy>=1.14",
 ]
-requires-python = ">=3.13"
-dependencies = []
 
-[project.scripts]
-grasp = "grasp:main"
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+    "ipytest>=0.14",
+    "ipykernel>=6.29",
+    "jupyterlab>=4.6",
+    "nbclient>=0.10",
+    "nbformat>=5.10",
+    "ruff>=0.13",
+    "plotly>=7.2.0",
+]
+
+[tool.uv]
+default-groups = ["dev"]
 
 [build-system]
-requires = ["uv_build>=0.13.1,<0.14.0"]
-build-backend = "uv_build"
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grasp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["src/grasp/contract_rt.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
