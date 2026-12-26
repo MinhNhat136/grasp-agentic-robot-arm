@@ -110,7 +110,7 @@ class GraspTool:
         return self._run(store, cloud, spec, client, params, fake)
 
     def _run(self, store, cloud, spec: GripperSpec, client: Generator, params, fake: bool) -> ToolOutput:
-        """Chuỗi lọc §12.1 trên đám điểm của handle `cloud`; không còn grasp nào → NO_GRASPS."""
+        """Chuỗi lọc trên đám điểm của handle `cloud`; không còn grasp nào → NO_GRASPS."""
         points = np.load(cloud.path / "points.npy").astype(np.float64)
         scene = np.load(cloud.path / "scene_points.npy").astype(np.float64)
         table_z = float(cloud.meta["table_z"])
